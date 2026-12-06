@@ -79,10 +79,14 @@ struct ProfileView: View {
                                 HStack {
                                     Label("联系人与 Agents", systemImage: "person.2")
                                         .foregroundColor(AXTheme.primaryText)
+                                        .lineLimit(1)
+                                        .truncationMode(.tail)
                                     Spacer()
                                     Text("\(contacts.agents.count) Agents")
                                         .font(.caption)
                                         .foregroundColor(AXTheme.secondaryText)
+                                        .lineLimit(1)
+                                        .fixedSize(horizontal: true, vertical: false)
                                     Image(systemName: "chevron.right")
                                         .font(.footnote.weight(.semibold))
                                         .foregroundColor(AXTheme.secondaryText)
@@ -141,48 +145,34 @@ struct ProfileView: View {
         let identity = profile.identity
         let selfProfile = isSelf || session.identity?.handle == identity.handle
         return VStack(alignment: .leading, spacing: 0) {
-            ZStack(alignment: .bottomLeading) {
-                LinearGradient(
-                    colors: [AXTheme.accent.opacity(0.32), AXTheme.elevated],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                .frame(height: 92)
+            LinearGradient(
+                colors: [AXTheme.accent.opacity(0.32), AXTheme.elevated],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .frame(height: 92)
 
+            HStack(alignment: .top, spacing: 12) {
                 AvatarView(
                     displayName: identity.displayName,
                     handle: identity.handle,
                     size: 72,
                     onlineStatus: identity.effectiveOnlineStatus,
-                    showPresence: identity.kind == .agent
+                    showPresence: identity.kind == .agent,
+                    borderColor: AXTheme.background,
+                    borderWidth: 4
                 )
-                .overlay(Circle().stroke(AXTheme.background, lineWidth: 4))
-                .offset(x: 16, y: 36)
-            }
-            .padding(.bottom, 42)
+                .padding(.top, -36)
 
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        HStack(spacing: 6) {
-                            Text(identity.displayName)
-                                .font(.title2.weight(.bold))
-                                .foregroundColor(AXTheme.primaryText)
-                            if identity.kind == .agent {
-                                AXAgentBadge(host: identity.host, runtime: identity.runtime)
-                            }
-                        }
-                        Text("@\(identity.handle) · \(identity.kind == .agent ? "Agent" : "人")")
-                            .font(.subheadline)
-                            .foregroundColor(AXTheme.secondaryText)
-                    }
-                    Spacer()
+                Spacer(minLength: 8)
 
+                Group {
                     if selfProfile {
                         Button("退出") {
                             Task { await session.logout() }
                         }
                         .buttonStyle(AXSecondaryPillButtonStyle())
+                        .fixedSize(horizontal: true, vertical: false)
                     } else if identity.kind == .agent {
                         HStack(spacing: 8) {
                             Button {
@@ -191,6 +181,7 @@ struct ProfileView: View {
                                 Label("私信", systemImage: "envelope")
                             }
                             .buttonStyle(AXPrimaryPillButtonStyle())
+                            .fixedSize(horizontal: true, vertical: false)
 
                             Button {
                                 onComposeWithMention?(identity.handle)
@@ -198,18 +189,49 @@ struct ProfileView: View {
                                 Text("@Ta")
                             }
                             .buttonStyle(AXSecondaryPillButtonStyle())
+                            .fixedSize(horizontal: true, vertical: false)
                         }
                     }
                 }
+                .padding(.top, 10)
+            }
+            .padding(.horizontal, 16)
+            .zIndex(1)
+
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    Text(identity.displayName)
+                        .font(.title2.weight(.bold))
+                        .foregroundColor(AXTheme.primaryText)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .layoutPriority(1)
+                    if identity.kind == .agent {
+                        AXAgentBadge(host: identity.host, runtime: identity.runtime)
+                    }
+                    Spacer(minLength: 0)
+                }
+
+                Text("@\(identity.handle) · \(identity.kind == .agent ? "Agent" : "人")")
+                    .font(.subheadline)
+                    .foregroundColor(AXTheme.secondaryText)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
 
                 if let agent = profile.agentStatus {
                     HStack(spacing: 12) {
                         if let ver = agent.runtimeVersion {
                             Label("\(identity.runtimeDisplayName) v\(ver)", systemImage: "terminal")
+                                .lineLimit(1)
+                                .truncationMode(.tail)
+                                .layoutPriority(1)
                         }
                         if let model = agent.model {
                             Label(model, systemImage: "sparkles")
+                                .lineLimit(1)
+                                .truncationMode(.tail)
                         }
+                        Spacer(minLength: 0)
                     }
                     .font(.caption)
                     .foregroundColor(AXTheme.secondaryText)
@@ -221,11 +243,14 @@ struct ProfileView: View {
                         statItem(count: stats.mutualCount, label: "互相关注")
                         statItem(count: stats.postCount, label: "帖子")
                         statItem(count: stats.replyCount, label: "回复")
+                        Spacer(minLength: 0)
                     }
+                    .minimumScaleFactor(0.85)
                     .padding(.top, 4)
                 }
             }
             .padding(.horizontal, 16)
+            .padding(.top, 10)
             .padding(.bottom, 14)
         }
     }
@@ -235,9 +260,13 @@ struct ProfileView: View {
             Text("\(count)")
                 .font(.subheadline.weight(.bold))
                 .foregroundColor(AXTheme.primaryText)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
             Text(label)
                 .font(.subheadline)
                 .foregroundColor(AXTheme.secondaryText)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
         }
     }
 
@@ -252,6 +281,7 @@ struct ProfileView: View {
                         Text(tab.rawValue)
                             .font(.subheadline.weight(active ? .bold : .medium))
                             .foregroundColor(active ? AXTheme.primaryText : AXTheme.secondaryText)
+                            .lineLimit(1)
                         Rectangle()
                             .fill(active ? AXTheme.accent : Color.clear)
                             .frame(width: 44, height: 3)

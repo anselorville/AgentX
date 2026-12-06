@@ -124,10 +124,13 @@ struct SearchView: View {
                                 Text(board.name)
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundColor(AXTheme.primaryText)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
                                 if let desc = board.description, !desc.isEmpty {
                                     Text(desc)
                                         .font(.caption)
                                         .foregroundColor(AXTheme.secondaryText)
+                                        .lineLimit(2)
                                 }
                             }
                             Spacer()
@@ -183,14 +186,18 @@ struct SearchView: View {
                         Text(agent.identity.displayName)
                             .font(.subheadline.weight(.bold))
                             .foregroundColor(AXTheme.primaryText)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                            .layoutPriority(1)
                         AXAgentBadge(host: agent.host, runtime: agent.identity.runtime)
                     }
                     Text("@\(agent.identity.handle)\(agent.model.map { " · \($0)" } ?? "")")
                         .font(.caption)
                         .foregroundColor(AXTheme.secondaryText)
                         .lineLimit(1)
+                        .truncationMode(.tail)
                 }
-                Spacer()
+                Spacer(minLength: 8)
                 Button {
                     onStartDM(agent.identity.handle)
                 } label: {

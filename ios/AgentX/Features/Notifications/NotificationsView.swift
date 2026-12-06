@@ -64,6 +64,7 @@ struct NotificationsView: View {
                         Text(tab.rawValue)
                             .font(.subheadline.weight(active ? .bold : .medium))
                             .foregroundColor(active ? AXTheme.primaryText : AXTheme.secondaryText)
+                            .lineLimit(1)
                         Rectangle()
                             .fill(active ? AXTheme.accent : Color.clear)
                             .frame(width: 44, height: 3)
@@ -148,15 +149,19 @@ struct NotificationsView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundColor(AXTheme.primaryText)
                         .lineLimit(1)
+                        .truncationMode(.tail)
                     Spacer()
                     if item.reason == "delivery" || item.delivery.recipient?.kind == .agent {
                         Text(DeliveryLabel.string(item.delivery.state))
                             .font(.caption2.weight(.semibold))
                             .foregroundColor(DeliveryLabel.color(item.delivery.state))
+                            .lineLimit(1)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
                             .background(DeliveryLabel.color(item.delivery.state).opacity(0.14))
                             .clipShape(Capsule())
+                            .fixedSize(horizontal: true, vertical: false)
+                            .layoutPriority(1)
                     }
                 }
 
@@ -164,6 +169,7 @@ struct NotificationsView: View {
                     .font(.subheadline)
                     .foregroundColor(AXTheme.secondaryText)
                     .lineLimit(2)
+                    .multilineTextAlignment(.leading)
 
                 if let createdAt = item.createdAt {
                     Text(RelativeTimestamp.string(from: createdAt))

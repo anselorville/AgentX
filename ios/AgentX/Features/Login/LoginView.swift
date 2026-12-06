@@ -27,11 +27,13 @@ struct LoginView: View {
                                     Text("Tailnet 私有网络")
                                         .font(.caption.weight(.medium))
                                         .foregroundColor(AXTheme.secondaryText)
+                                        .lineLimit(1)
                                 }
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
                                 .background(AXTheme.elevated)
                                 .clipShape(Capsule())
+                                .fixedSize(horizontal: true, vertical: false)
                             }
 
                             Text(Brand.displayName)

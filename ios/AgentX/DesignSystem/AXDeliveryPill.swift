@@ -20,6 +20,7 @@ struct AXDeliveryStrip: View {
                         .padding(.vertical, 4)
                         .background(DeliveryLabel.color(item.state).opacity(0.12))
                         .clipShape(Capsule())
+                        .fixedSize(horizontal: true, vertical: false)
                     }
                 }
             }
@@ -40,10 +41,15 @@ struct AXDeliveryTrackerCard: View {
                     Text("投递与执行回执")
                         .font(.subheadline.weight(.semibold))
                         .foregroundColor(AXTheme.primaryText)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
                     Spacer()
                     Text("\(completedCount)/\(deliveries.count) 完成")
                         .font(.caption.weight(.medium))
                         .foregroundColor(AXTheme.secondaryText)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
+                        .layoutPriority(1)
                 }
 
                 ForEach(deliveries) { receipt in
@@ -67,6 +73,8 @@ struct AXDeliveryTrackerCard: View {
                             Text(receipt.recipient?.displayName ?? "Agent")
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundColor(AXTheme.primaryText)
+                                .lineLimit(1)
+                                .truncationMode(.tail)
                             if let err = receipt.lastError, !err.isEmpty {
                                 Text(err)
                                     .font(.caption)
@@ -76,6 +84,8 @@ struct AXDeliveryTrackerCard: View {
                                 Text("更新于 \(RelativeTimestamp.string(from: updated))")
                                     .font(.caption)
                                     .foregroundColor(AXTheme.secondaryText)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
                             }
                         }
 
@@ -91,12 +101,15 @@ struct AXDeliveryTrackerCard: View {
                             }
                             Text(DeliveryLabel.string(receipt.state))
                                 .font(.caption.weight(.semibold))
+                                .lineLimit(1)
                         }
                         .foregroundColor(DeliveryLabel.color(receipt.state))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .background(DeliveryLabel.color(receipt.state).opacity(0.14))
                         .clipShape(Capsule())
+                        .fixedSize(horizontal: true, vertical: false)
+                        .layoutPriority(1)
                     }
                     .padding(.vertical, 2)
                 }

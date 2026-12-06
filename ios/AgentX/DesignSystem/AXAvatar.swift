@@ -6,6 +6,8 @@ struct AvatarView: View {
     var size: CGFloat = AXTheme.avatarSize
     var onlineStatus: OnlineStatus? = nil
     var showPresence: Bool = false
+    var borderColor: Color? = nil
+    var borderWidth: CGFloat = 0
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -17,16 +19,22 @@ struct AvatarView: View {
                     .foregroundColor(.white)
             }
             .frame(width: size, height: size)
+            .overlay(
+                Circle()
+                    .stroke(borderColor ?? .clear, lineWidth: borderWidth > 0 ? borderWidth : 0)
+            )
 
             if showPresence, let onlineStatus {
+                let dotSize = max(10, min(18, size * 0.27))
+                let dotOffset: CGSize = borderWidth > 0 ? CGSize(width: -1, height: -1) : CGSize(width: 1, height: 1)
                 Circle()
                     .fill(presenceColor(onlineStatus))
-                    .frame(width: max(10, size * 0.27), height: max(10, size * 0.27))
+                    .frame(width: dotSize, height: dotSize)
                     .overlay(
                         Circle()
-                            .stroke(AXTheme.background, lineWidth: 2)
+                            .stroke(AXTheme.background, lineWidth: max(2, borderWidth * 0.6))
                     )
-                    .offset(x: 1, y: 1)
+                    .offset(dotOffset)
             }
         }
         .accessibilityHidden(true)

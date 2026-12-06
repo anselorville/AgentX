@@ -85,11 +85,14 @@ struct MessagesView: View {
                                     .font(.caption.weight(.semibold))
                                     .foregroundColor(AXTheme.primaryText)
                                     .lineLimit(1)
-                                Text(agent.host ?? agent.identity.runtimeDisplayName)
+                                    .truncationMode(.tail)
+                                Text(AgentHostDisplay.badgeText(host: agent.host, runtime: agent.identity.runtime))
                                     .font(.system(size: 10))
                                     .foregroundColor(AXTheme.secondaryText)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
                             }
-                            .frame(width: 60)
+                            .frame(width: 66)
                         }
                         .buttonStyle(AXPressButtonStyle())
                     }
@@ -152,13 +155,19 @@ struct MessagesView: View {
                     Text(thread.peer.displayName)
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(AXTheme.primaryText)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .layoutPriority(1)
                     if thread.peer.kind == .agent {
                         AXAgentBadge(host: thread.peer.host, runtime: thread.peer.runtime)
                     }
-                    Spacer()
+                    Spacer(minLength: 4)
                     Text(RelativeTimestamp.string(from: thread.updatedAt))
                         .font(.caption)
                         .foregroundColor(AXTheme.secondaryText)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
+                        .layoutPriority(2)
                 }
 
                 HStack(spacing: 6) {
@@ -176,16 +185,19 @@ struct MessagesView: View {
                         Text("开始对话")
                             .font(.subheadline)
                             .foregroundColor(AXTheme.secondaryText)
+                            .lineLimit(1)
                     }
                     Spacer()
                     if thread.unreadCount > 0 {
                         Text("\(thread.unreadCount)")
                             .font(.caption2.weight(.bold))
                             .foregroundColor(.white)
+                            .lineLimit(1)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(AXTheme.accent)
                             .clipShape(Capsule())
+                            .fixedSize(horizontal: true, vertical: false)
                     }
                 }
             }

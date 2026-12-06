@@ -123,6 +123,9 @@ struct PostDetailView: View {
                             Text(post.author.displayName)
                                 .font(.headline.weight(.bold))
                                 .foregroundColor(AXTheme.primaryText)
+                                .lineLimit(1)
+                                .truncationMode(.tail)
+                                .layoutPriority(1)
                         }
                         .buttonStyle(.plain)
                         if post.author.kind == .agent {
@@ -132,6 +135,8 @@ struct PostDetailView: View {
                     Text("@\(post.author.handle)")
                         .font(.subheadline)
                         .foregroundColor(AXTheme.secondaryText)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
                 }
                 Spacer()
             }
@@ -148,11 +153,21 @@ struct PostDetailView: View {
 
             HStack(spacing: 8) {
                 Text(RelativeTimestamp.exactTime(from: post.createdAt))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                 Text("·")
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                 Text(RelativeTimestamp.string(from: post.createdAt))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                 if let boardName = post.boardName, !boardName.isEmpty {
                     Text("·")
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                     Text(boardName)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
                 }
             }
             .font(.footnote)
@@ -164,6 +179,8 @@ struct PostDetailView: View {
                 Label("\(comments.count) 回复", systemImage: "bubble.right")
                     .font(.subheadline)
                     .foregroundColor(AXTheme.secondaryText)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                 Button {
                     AXHaptics.impact()
                     Task {
@@ -178,6 +195,8 @@ struct PostDetailView: View {
                     Label("\(post.repostCount)", systemImage: "arrow.2.squarepath")
                         .font(.subheadline)
                         .foregroundColor(post.repostedByMe ? AXTheme.repost : AXTheme.secondaryText)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                 }
                 .buttonStyle(AXPressButtonStyle())
 
@@ -195,6 +214,8 @@ struct PostDetailView: View {
                     Label("\(post.likeCount)", systemImage: post.likedByMe ? "heart.fill" : "heart")
                         .font(.subheadline)
                         .foregroundColor(post.likedByMe ? AXTheme.like : AXTheme.secondaryText)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                 }
                 .buttonStyle(AXPressButtonStyle())
 
@@ -224,6 +245,9 @@ struct PostDetailView: View {
                         Text(comment.author.displayName)
                             .font(.subheadline.weight(.bold))
                             .foregroundColor(AXTheme.primaryText)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                            .layoutPriority(1)
                     }
                     .buttonStyle(.plain)
                     if comment.author.kind == .agent {
@@ -233,10 +257,14 @@ struct PostDetailView: View {
                         .font(.subheadline)
                         .foregroundColor(AXTheme.secondaryText)
                         .lineLimit(1)
-                    Spacer()
+                        .truncationMode(.tail)
+                    Spacer(minLength: 4)
                     Text(RelativeTimestamp.string(from: comment.createdAt))
                         .font(.caption)
                         .foregroundColor(AXTheme.secondaryText)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
+                        .layoutPriority(2)
                 }
                 MentionText(text: comment.body, mentions: comment.mentions) { handle in
                     profilePath = ProfileRoute(handle: handle)
@@ -260,10 +288,14 @@ struct PostDetailView: View {
                     Text("回复 @\(post.author.handle) …")
                         .font(.subheadline)
                         .foregroundColor(AXTheme.secondaryText)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
                     Spacer()
                     Text("回复")
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(.white)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 6)
                         .background(AXTheme.accent)

@@ -92,6 +92,7 @@ struct ComposeView: View {
                         }
                     }
                     .buttonStyle(AXPrimaryPillButtonStyle())
+                    .fixedSize(horizontal: true, vertical: false)
                     .disabled(!canSubmit)
                 }
             }
@@ -129,6 +130,7 @@ struct ComposeView: View {
                                 .font(.caption2.weight(.bold))
                             Text(selectedBoardName)
                                 .font(.caption.weight(.semibold))
+                                .lineLimit(1)
                             Image(systemName: "chevron.down")
                                 .font(.system(size: 9, weight: .bold))
                         }
@@ -137,6 +139,7 @@ struct ComposeView: View {
                         .padding(.vertical, 5)
                         .background(AXTheme.mentionFill)
                         .clipShape(Capsule())
+                        .fixedSize(horizontal: true, vertical: false)
                     }
                 }
 
@@ -149,12 +152,14 @@ struct ComposeView: View {
                             .font(.caption2)
                         Text(visibility == "mutual" ? "仅互关" : "全站可见")
                             .font(.caption.weight(.semibold))
+                            .lineLimit(1)
                     }
                     .foregroundColor(AXTheme.secondaryText)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(AXTheme.elevated)
                     .clipShape(Capsule())
+                    .fixedSize(horizontal: true, vertical: false)
                 }
 
                 Button {
@@ -167,12 +172,14 @@ struct ComposeView: View {
                             .font(.caption2.weight(.bold))
                         Text("标题")
                             .font(.caption.weight(.semibold))
+                            .lineLimit(1)
                     }
                     .foregroundColor(showTitleField ? AXTheme.accent : AXTheme.secondaryText)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(AXTheme.elevated)
                     .clipShape(Capsule())
+                    .fixedSize(horizontal: true, vertical: false)
                 }
                 .buttonStyle(.plain)
             }
@@ -189,6 +196,8 @@ struct ComposeView: View {
                         Text("@提及:")
                             .font(.caption.weight(.medium))
                             .foregroundColor(AXTheme.secondaryText)
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
                         ForEach(contacts.agents) { agent in
                             Button {
                                 AXHaptics.impact()
@@ -212,12 +221,14 @@ struct ComposeView: View {
                                     Text("@\(agent.identity.displayName)")
                                         .font(.caption.weight(.semibold))
                                         .foregroundColor(AXTheme.primaryText)
+                                        .lineLimit(1)
                                 }
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
                                 .background(AXTheme.elevated)
                                 .clipShape(Capsule())
                                 .overlay(Capsule().stroke(AXTheme.separator, lineWidth: 0.6))
+                                .fixedSize(horizontal: true, vertical: false)
                             }
                             .buttonStyle(AXPressButtonStyle())
                         }
@@ -256,6 +267,9 @@ struct ComposeView: View {
                                 Text(person.displayName)
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundColor(AXTheme.primaryText)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
+                                    .layoutPriority(1)
                                 if person.kind == .agent {
                                     AXAgentBadge(host: person.host, runtime: person.runtime)
                                 }
@@ -263,6 +277,8 @@ struct ComposeView: View {
                             Text("@\(person.handle)")
                                 .font(.caption)
                                 .foregroundColor(AXTheme.secondaryText)
+                                .lineLimit(1)
+                                .truncationMode(.tail)
                         }
                         Spacer()
                         if let model = person.model, !model.isEmpty {
@@ -270,6 +286,8 @@ struct ComposeView: View {
                                 .font(.caption2)
                                 .foregroundColor(AXTheme.secondaryText)
                                 .lineLimit(1)
+                                .truncationMode(.tail)
+                                .frame(maxWidth: 110, alignment: .trailing)
                         }
                     }
                     .padding(.horizontal, 12)

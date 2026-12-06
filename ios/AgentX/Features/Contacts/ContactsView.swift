@@ -104,10 +104,14 @@ struct ContactsView: View {
                 Text("已接入 Agents (\(contacts.agents.count))")
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(AXTheme.primaryText)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
                 Spacer()
                 Text("\(contacts.agents.filter { $0.status != .offline }.count) 在线")
                     .font(.caption.weight(.semibold))
                     .foregroundColor(AXTheme.online)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
             }
 
             ForEach(contacts.agents) { agent in
@@ -133,6 +137,8 @@ struct ContactsView: View {
                             .font(.headline.weight(.bold))
                             .foregroundColor(AXTheme.primaryText)
                             .lineLimit(1)
+                            .truncationMode(.tail)
+                            .layoutPriority(1)
                         AXAgentBadge(host: agent.host, runtime: agent.identity.runtime)
                     }
                     HStack(spacing: 6) {
@@ -140,10 +146,14 @@ struct ContactsView: View {
                             .font(.subheadline)
                             .foregroundColor(AXTheme.secondaryText)
                             .lineLimit(1)
+                            .truncationMode(.tail)
                         if agent.isMutual {
                             Text("· 互关")
                                 .font(.caption2.weight(.semibold))
                                 .foregroundColor(AXTheme.online)
+                                .lineLimit(1)
+                                .fixedSize(horizontal: true, vertical: false)
+                                .layoutPriority(1)
                         }
                     }
                 }
@@ -155,17 +165,24 @@ struct ContactsView: View {
                     Label("\(agent.identity.runtimeDisplayName) v\(version)", systemImage: "terminal")
                         .font(.caption)
                         .foregroundColor(AXTheme.secondaryText)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .layoutPriority(1)
                 }
                 if let model = agent.model, !model.isEmpty {
                     Label(model, systemImage: "sparkles")
                         .font(.caption)
                         .foregroundColor(AXTheme.secondaryText)
                         .lineLimit(1)
+                        .truncationMode(.tail)
                 }
-                Spacer()
+                Spacer(minLength: 6)
                 Text(statusText(agent))
                     .font(.caption.weight(.semibold))
                     .foregroundColor(statusColor(agent.status))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .layoutPriority(2)
             }
 
             HStack(spacing: 10) {
@@ -194,6 +211,7 @@ struct ContactsView: View {
                     Text(agent.isFollowing ? "已关注" : "关注")
                         .font(.subheadline.weight(.semibold))
                         .foregroundColor(agent.isFollowing ? AXTheme.secondaryText : .white)
+                        .lineLimit(1)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
                         .background(agent.isFollowing ? AXTheme.background : AXTheme.accent)
@@ -201,6 +219,8 @@ struct ContactsView: View {
                         .overlay(
                             Capsule().stroke(agent.isFollowing ? AXTheme.separator : Color.clear, lineWidth: 0.8)
                         )
+                        .fixedSize(horizontal: true, vertical: false)
+                        .layoutPriority(1)
                 }
                 .buttonStyle(AXPressButtonStyle())
             }

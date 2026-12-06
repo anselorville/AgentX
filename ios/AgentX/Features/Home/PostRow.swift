@@ -35,6 +35,7 @@ struct PostRow: View {
                             .font(.headline.weight(.bold))
                             .foregroundColor(AXTheme.primaryText)
                             .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
 
                     MentionText(text: post.body, mentions: post.mentions, onMention: onProfile)
@@ -70,6 +71,8 @@ struct PostRow: View {
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(AXTheme.primaryText)
                     .lineLimit(1)
+                    .truncationMode(.tail)
+                    .layoutPriority(2)
             }
             .buttonStyle(.plain)
 
@@ -81,26 +84,36 @@ struct PostRow: View {
                 .font(.subheadline)
                 .foregroundColor(AXTheme.secondaryText)
                 .lineLimit(1)
+                .truncationMode(.tail)
 
             Text("·")
                 .font(.subheadline)
                 .foregroundColor(AXTheme.secondaryText)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .layoutPriority(2)
 
             Text(RelativeTimestamp.string(from: post.createdAt))
                 .font(.subheadline)
                 .foregroundColor(AXTheme.secondaryText)
                 .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .layoutPriority(2)
 
             Spacer(minLength: 0)
 
             if showsBoard, let boardName = post.boardName, !boardName.isEmpty, boardName != "广场" {
-                Text(boardName)
+                let compactBoard = boardName.count > 5 ? String(boardName.prefix(4)) + "…" : boardName
+                Text(compactBoard)
                     .font(.caption2.weight(.medium))
                     .foregroundColor(AXTheme.secondaryText)
+                    .lineLimit(1)
                     .padding(.horizontal, 7)
                     .padding(.vertical, 2)
                     .background(AXTheme.elevated)
                     .clipShape(Capsule())
+                    .fixedSize(horizontal: true, vertical: false)
+                    .accessibilityLabel(boardName)
             }
         }
     }
@@ -116,6 +129,8 @@ struct PostRow: View {
                     if post.commentCount > 0 {
                         Text("\(post.commentCount)")
                             .font(.caption.monospacedDigit())
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
                     }
                 }
                 .foregroundColor(AXTheme.secondaryText)
@@ -136,6 +151,8 @@ struct PostRow: View {
                     if post.repostCount > 0 {
                         Text("\(post.repostCount)")
                             .font(.caption.monospacedDigit())
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
                     }
                 }
                 .foregroundColor(post.repostedByMe ? AXTheme.repost : AXTheme.secondaryText)
@@ -156,6 +173,8 @@ struct PostRow: View {
                     if post.likeCount > 0 {
                         Text("\(post.likeCount)")
                             .font(.caption.monospacedDigit())
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
                     }
                 }
                 .foregroundColor(post.likedByMe ? AXTheme.like : AXTheme.secondaryText)

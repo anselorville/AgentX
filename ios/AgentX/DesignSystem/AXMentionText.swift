@@ -11,6 +11,7 @@ struct MentionText: View {
             .lineSpacing(3)
             .foregroundColor(AXTheme.primaryText)
             .accentColor(AXTheme.accent)
+            .fixedSize(horizontal: false, vertical: true)
             .environment(\.openURL, OpenURLAction { url in
                 if url.scheme == "agentx", url.host == "u", let handle = url.pathComponents.dropFirst().first, !handle.isEmpty {
                     onMention(handle)

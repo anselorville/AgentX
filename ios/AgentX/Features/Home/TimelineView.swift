@@ -51,6 +51,8 @@ struct TimelineView: View {
                         Text(Brand.displayName)
                             .font(.headline.weight(.bold))
                             .foregroundColor(AXTheme.primaryText)
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
                             .accessibilityIdentifier("home-brand-title")
                         Circle()
                             .fill(socketColor)
@@ -74,6 +76,8 @@ struct TimelineView: View {
                                     Text("\(onlineAgentsCount)")
                                         .font(.caption2.weight(.bold).monospacedDigit())
                                         .foregroundColor(AXTheme.online)
+                                        .lineLimit(1)
+                                        .fixedSize(horizontal: true, vertical: false)
                                 }
                             }
                         }
@@ -145,6 +149,7 @@ struct TimelineView: View {
                         Text(filter.title)
                             .font(.subheadline.weight(isSelected ? .bold : .medium))
                             .foregroundColor(isSelected ? AXTheme.primaryText : AXTheme.secondaryText)
+                            .lineLimit(1)
                         Rectangle()
                             .fill(isSelected ? AXTheme.accent : Color.clear)
                             .frame(width: 44, height: 3)
@@ -172,6 +177,7 @@ struct TimelineView: View {
                         Text(board.name)
                             .font(.caption.weight(.semibold))
                             .foregroundColor(active ? .white : AXTheme.primaryText)
+                            .lineLimit(1)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
                             .background(active ? AXTheme.accent : AXTheme.elevated)
@@ -179,6 +185,7 @@ struct TimelineView: View {
                             .overlay(
                                 Capsule().stroke(active ? Color.clear : AXTheme.separator, lineWidth: 0.7)
                             )
+                            .fixedSize(horizontal: true, vertical: false)
                     }
                     .buttonStyle(AXPressButtonStyle())
                 }
@@ -198,12 +205,14 @@ struct TimelineView: View {
                     .font(.caption.weight(.bold))
                 Text("有新动态")
                     .font(.caption.weight(.bold))
+                    .lineLimit(1)
             }
             .foregroundColor(.white)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .background(AXTheme.accent)
             .clipShape(Capsule())
+            .fixedSize(horizontal: true, vertical: false)
             .shadow(color: .black.opacity(0.35), radius: 8, x: 0, y: 4)
         }
         .buttonStyle(AXPressButtonStyle())

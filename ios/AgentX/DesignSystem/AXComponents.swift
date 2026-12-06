@@ -30,6 +30,8 @@ struct AXPrimaryPillButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.subheadline.weight(.bold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.82)
             .foregroundColor(.white)
             .padding(.horizontal, 18)
             .padding(.vertical, 9)
@@ -46,6 +48,8 @@ struct AXSecondaryPillButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.subheadline.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.82)
             .foregroundColor(AXTheme.primaryText)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
@@ -87,15 +91,24 @@ struct AXAgentBadge: View {
     var runtime: String? = "hermes"
 
     var body: some View {
-        Text(label.uppercased())
+        Text(displayText)
             .font(.system(size: 10, weight: .semibold, design: .monospaced))
             .foregroundColor(AXTheme.secondaryText)
             .lineLimit(1)
+            .truncationMode(.tail)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(AXTheme.mentionFill)
             .clipShape(Capsule())
+            .fixedSize(horizontal: true, vertical: false)
+            .layoutPriority(1.5)
             .accessibilityLabel(label.uppercased())
+    }
+
+    private var displayText: String {
+        let upper = label.uppercased()
+        guard upper.count > 12 else { return upper }
+        return String(upper.prefix(11)) + "…"
     }
 
     private var label: String {

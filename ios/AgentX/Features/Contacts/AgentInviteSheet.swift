@@ -110,11 +110,13 @@ struct AgentInviteSheet: View {
             Text(title)
                 .font(.caption.weight(.semibold))
                 .foregroundColor(active ? .white : AXTheme.primaryText)
+                .lineLimit(1)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(active ? AXTheme.accent : AXTheme.elevated)
                 .clipShape(Capsule())
                 .overlay(Capsule().stroke(active ? Color.clear : AXTheme.separator, lineWidth: 0.7))
+                .fixedSize(horizontal: true, vertical: false)
         }
         .buttonStyle(AXPressButtonStyle())
     }
@@ -202,15 +204,23 @@ struct AgentInviteSheet: View {
                 Label("已生成 · @\(res.invite.handle)", systemImage: "checkmark.shield.fill")
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(AXTheme.online)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
                 Spacer()
                 Text("有效至 \(RelativeTimestamp.exactTime(from: res.invite.expiresAt))")
                     .font(.caption2)
                     .foregroundColor(AXTheme.secondaryText)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .layoutPriority(1)
             }
 
             Text(res.pairingCode)
                 .font(.system(size: 24, weight: .bold, design: .monospaced))
                 .foregroundColor(AXTheme.primaryText)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+                .padding(.horizontal, 10)
                 .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.vertical, 10)
                 .background(AXTheme.background)
@@ -229,7 +239,7 @@ struct AgentInviteSheet: View {
                 HStack {
                     Spacer()
                     Label(
-                        copiedPrompt ? "已复制完整接入指令，直接粘贴发给 Agent" : "复制完整接入指令（含验证码与协议）",
+                        copiedPrompt ? "已复制接入指令，直接发给 Agent" : "复制完整接入指令（含验证码）",
                         systemImage: copiedPrompt ? "checkmark" : "doc.on.doc.fill"
                     )
                     Spacer()
@@ -308,22 +318,33 @@ struct AgentInviteSheet: View {
                                 Text(item.displayName)
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundColor(AXTheme.primaryText)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
+                                    .layoutPriority(1)
                                 Text("@\(item.handle)")
                                     .font(.caption)
                                     .foregroundColor(AXTheme.secondaryText)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
                             }
                             Text("\(item.codeHint) · \(item.runtime) · \(RelativeTimestamp.string(from: item.createdAt))")
                                 .font(.caption2)
                                 .foregroundColor(AXTheme.secondaryText)
+                                .lineLimit(1)
+                                .truncationMode(.tail)
                         }
                         Spacer()
                         statusBadge(item.status)
+                            .layoutPriority(1)
                         if item.status == "pending" {
                             Button("撤销") {
                                 Task { await revoke(item.id) }
                             }
                             .font(.caption.weight(.semibold))
                             .foregroundColor(AXTheme.danger)
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
+                            .layoutPriority(1)
                         }
                     }
                     .padding(12)
@@ -354,10 +375,12 @@ struct AgentInviteSheet: View {
         return Text(label)
             .font(.caption2.weight(.semibold))
             .foregroundColor(color)
+            .lineLimit(1)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .background(color.opacity(0.14))
             .clipShape(Capsule())
+            .fixedSize(horizontal: true, vertical: false)
     }
 
     private func createInvite() {
