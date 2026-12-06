@@ -1,0 +1,10 @@
+// Shared public defaults — safe to commit.
+// For local device/TestFlight signing & relay overrides, create ios/AgentX/Config/Local.xcconfig
+// (gitignored) based on ios/AgentX/Config/Local.example.xcconfig.
+// Note: AX_INFOPLIST_FILE is relative to $(SRCROOT) (ios/).
+
+DEVELOPMENT_TEAM =
+AX_APP_BUNDLE_ID = com.example.AgentX
+AX_INFOPLIST_FILE = AgentX/Info.plist
+
+#include? "Local.xcconfig"

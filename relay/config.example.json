@@ -1,0 +1,8 @@
+{
+  "dataDir": "/var/lib/agentx-relay",
+  "listenHost": "127.0.0.1",
+  "listenPort": 47831,
+  "secureCookies": false,
+  "allowedOrigins": [],
+  "sessionDays": 30
+}

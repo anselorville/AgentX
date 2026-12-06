@@ -1,0 +1,273 @@
+<svg viewBox="0 0 1192 602" role="img" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" xmlns="http://www.w3.org/2000/svg" width="1192" height="602" data-theme="dark">
+<rect width="100%" height="100%" rx="12" fill="#020617"/>
+<style><![CDATA[
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: local('JetBrains Mono'), local('JetBrainsMono-Regular'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: local('JetBrains Mono'), local('JetBrainsMono-Regular'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 600; src: local('JetBrains Mono'), local('JetBrainsMono-Regular'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: local('JetBrains Mono'), local('JetBrainsMono-Regular'); }
+svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace; }
+    .c-grid       { stroke: var(--grid); fill: none; }
+    .c-mask       { fill: var(--mask); stroke: none; }
+    .c-frontend   { fill: var(--frontend-fill);   stroke: var(--frontend-stroke); }
+    .c-backend    { fill: var(--backend-fill);    stroke: var(--backend-stroke); }
+    .c-database   { fill: var(--database-fill);   stroke: var(--database-stroke); }
+    .c-cloud      { fill: var(--cloud-fill);      stroke: var(--cloud-stroke); }
+    .c-security   { fill: var(--security-fill);   stroke: var(--security-stroke); }
+    .c-messagebus { fill: var(--messagebus-fill); stroke: var(--messagebus-stroke); }
+    .c-external   { fill: var(--external-fill);   stroke: var(--external-stroke); }
+    .t-primary { fill: var(--text); }
+    .t-muted   { fill: var(--text-muted); }
+    .t-dim     { fill: var(--text-dim); }
+    .t-frontend   { fill: var(--frontend-stroke); }
+    .t-backend    { fill: var(--backend-stroke); }
+    .t-database   { fill: var(--database-stroke); }
+    .t-cloud      { fill: var(--cloud-stroke); }
+    .t-security   { fill: var(--security-stroke); }
+    .t-messagebus { fill: var(--messagebus-stroke); }
+    .t-external   { fill: var(--external-stroke); }
+    svg .semantic-sigil > * { vector-effect: non-scaling-stroke; }
+    svg .semantic-sigil .sigil-fill { fill: currentColor; stroke: none; }
+    svg .s-frontend   { color: var(--frontend-stroke); }
+    svg .s-backend    { color: var(--backend-stroke); }
+    svg .s-database   { color: var(--database-stroke); }
+    svg .s-cloud      { color: var(--cloud-stroke); }
+    svg .s-security   { color: var(--security-stroke); }
+    svg .s-messagebus { color: var(--messagebus-stroke); }
+    svg .s-external   { color: var(--external-stroke); }
+    .a-default   { stroke: var(--arrow); fill: none; }
+    .a-emphasis  { stroke: var(--arrow-emphasis); fill: none; }
+    .a-security  { stroke: var(--security-stroke); fill: none; stroke-dasharray: 5,5; }
+    .a-dashed    { stroke: var(--database-stroke); fill: none; stroke-dasharray: 4,4; }
+    .m-default   { fill: var(--arrow); }
+    .m-emphasis  { fill: var(--arrow-emphasis); }
+    .m-security  { fill: var(--security-stroke); }
+    .m-dashed    { fill: var(--database-stroke); }
+    .c-security-group { fill: transparent; stroke: var(--security-stroke); stroke-dasharray: 4,4; }
+    .c-region         { fill: rgba(251, 191, 36, 0.05); stroke: var(--cloud-stroke); stroke-dasharray: 8,4; }
+    .c-lane           { fill: var(--lane-fill); stroke: var(--lane-stroke); stroke-dasharray: 6,6; }
+svg .semantic-sigil {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.76;
+      pointer-events: none;
+    }
+:root, svg { --bg: #020617; --grid: #1e293b; --text: #ffffff; --text-muted: #94a3b8; --text-dim: #475569; /* UI chrome (menu hints, footer) needs more contrast than SVG .t-dim accents */ --text-faint: #7d8da1; --panel: rgba(15, 23, 42, 0.5); --panel-border: #1e293b; --lane-fill: rgba(15, 23, 42, 0.22); --lane-stroke: #334155; --arrow: #64748b; --arrow-emphasis: #34d399; /* Opaque mask color used behind semi-transparent component fills so the arrows drawn underneath are properly hidden. */ --mask: #0f172a; --frontend-fill: rgba(8, 51, 68, 0.4); --frontend-stroke: #22d3ee; --backend-fill: rgba(6, 78, 59, 0.4); --backend-stroke: #34d399; --database-fill: rgba(76, 29, 149, 0.4); --database-stroke: #a78bfa; --cloud-fill: rgba(120, 53, 15, 0.3); --cloud-stroke: #fbbf24; --security-fill: rgba(136, 19, 55, 0.4); --security-stroke: #fb7185; --messagebus-fill: rgba(251, 146, 60, 0.3); --messagebus-stroke:#fb923c; --external-fill: rgba(30, 41, 59, 0.5); --external-stroke: #94a3b8; --toolbar-bg: rgba(15, 23, 42, 0.8); --toolbar-border: #334155; --toolbar-text: #e2e8f0; --toolbar-hover: rgba(15, 23, 42, 0.95); --toolbar-menu-bg: #0f172a; }
+]]></style>
+<title id="archify-diagram-title">AgentX System Architecture</title>
+        <desc id="archify-diagram-description">Private Tailnet · Native iOS 15+ · Node.js 22 Relay &amp; Multi-Plugin Host Server</desc>
+        <!-- Definitions -->
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <!-- Background Grid -->
+        <rect width="100%" height="100%" fill="url(#grid)" />
+
+        <!-- Boundaries (behind everything) -->
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" x="0" y="48" width="1152" height="486" rx="12" class="c-region" stroke-width="1"/>
+        <text x="8" y="66" class="t-cloud" font-size="9" font-weight="600">Tailscale Private Network (Tailnet)</text>
+
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="security-group" data-composition-frame-id="1" x="664" y="72" width="464" height="316" rx="8" class="c-security-group" stroke-width="1"/>
+        <text x="672" y="90" class="t-security" font-size="9" font-weight="600">Host Machine · agentx-server (1 daemon / host)</text>
+
+        <!-- Connection paths (before components for correct z-order) -->
+        <path data-edge-from="ios" data-edge-to="relay" data-edge-label="HTTP + WS" data-edge-key="0" data-edge-id="ios-to-relay" data-composition-points="200,294;344,294" d="M 200 294 L 344 294" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="relay" data-edge-to="sqlite" data-edge-label="SQLite WAL" data-edge-key="1" data-edge-id="relay-to-sqlite" data-composition-points="426,260;426,160" d="M 426 260 L 426 160" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="relay" data-edge-to="pairing" data-edge-label="issue code" data-edge-key="2" data-edge-id="relay-to-pairing" data-composition-points="426,328;426,450" d="M 426 328 L 426 450" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="relay" data-edge-to="host_daemon" data-edge-label="WS + REST (agx.)" data-edge-key="3" data-edge-id="relay-to-host" data-composition-points="508,294;562,294;562,232;688,232" d="M 508 294 L 554 294 Q 562 294 562 286 L 562 240 Q 562 232 570 232 L 688 232" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="host_daemon" data-edge-to="hermes" data-edge-key="4" data-edge-id="host-to-hermes" data-composition-points="852,232;896,232;896,128;940,128" d="M 852 232 L 888 232 Q 896 232 896 224 L 896 136 Q 896 128 904 128 L 940 128" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="host_daemon" data-edge-to="grok" data-edge-key="5" data-edge-id="host-to-grok" data-composition-points="852,232;940,232" d="M 852 232 L 940 232" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="host_daemon" data-edge-to="muse" data-edge-key="6" data-edge-id="host-to-muse" data-composition-points="852,232;896,232;896,336;940,336" d="M 852 232 L 888 232 Q 896 232 896 240 L 896 328 Q 896 336 904 336 L 940 336" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="pairing" data-edge-to="passive_agents" data-edge-label="redeem agx." data-edge-key="7" data-edge-id="pairing-to-passive" data-composition-points="508,482;688,482" d="M 508 482 L 688 482" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="relay" data-edge-to="passive_agents" data-edge-label="queue/lease" data-edge-key="8" data-edge-id="relay-to-passive" data-composition-points="508,294;562,294;562,418;776,418;776,450" d="M 508 294 L 554 294 Q 562 294 562 302 L 562 410 Q 562 418 570 418 L 768 418 Q 776 418 776 426 L 776 450" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+
+        <!-- Components -->
+        <g id="node-ios" data-node-id="ios" data-node-label="AgentX iOS App" aria-label="Focus AgentX iOS App, SwiftUI · iOS 15+, Tailscale Private Network (Tailnet)" data-node-kind="frontend" data-node-sublabel="SwiftUI · iOS 15+" data-node-tag="Bearer nxa." data-node-context="Tailscale Private Network (Tailnet)">
+          <title>AgentX iOS App · SwiftUI · iOS 15+ · Tailscale Private Network (Tailnet) · Bearer nxa.</title>
+          <rect x="48" y="262" width="152" height="64" rx="6" class="c-mask"/>
+          <rect x="48" y="262" width="152" height="64" rx="6" class="c-frontend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(54 268) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text x="124" y="292" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">AgentX iOS App</text>
+        <text x="124" y="308" class="t-muted" font-size="9" text-anchor="middle">SwiftUI · iOS 15+</text>
+        <text x="124" y="318" class="t-frontend" font-size="7" text-anchor="middle">Bearer nxa.</text>
+        </g>
+
+        <g id="node-sqlite" data-node-id="sqlite" data-node-label="Relay SQLite DB" aria-label="Focus Relay SQLite DB, schema v3 · WAL, Tailscale Private Network (Tailnet)" data-node-kind="database" data-node-sublabel="schema v3 · WAL" data-node-tag="FIFO + Auth" data-node-context="Tailscale Private Network (Tailnet)">
+          <title>Relay SQLite DB · schema v3 · WAL · Tailscale Private Network (Tailnet) · FIFO + Auth</title>
+          <rect x="344" y="96" width="164" height="64" rx="6" class="c-mask"/>
+          <rect x="344" y="96" width="164" height="64" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(350 102) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text x="426" y="126" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Relay SQLite DB</text>
+        <text x="426" y="142" class="t-muted" font-size="9" text-anchor="middle">schema v3 · WAL</text>
+        <text x="426" y="152" class="t-database" font-size="7" text-anchor="middle">FIFO + Auth</text>
+        </g>
+
+        <g id="node-relay" data-node-id="relay" data-node-label="Central Relay Hub" aria-label="Focus Central Relay Hub, relay/ · Node 22 :47831, Tailscale Private Network (Tailnet)" data-node-kind="backend" data-node-sublabel="relay/ · Node 22 :47831" data-node-tag="HTTP + WS" data-node-context="Tailscale Private Network (Tailnet)">
+          <title>Central Relay Hub · relay/ · Node 22 :47831 · Tailscale Private Network (Tailnet) · HTTP + WS</title>
+          <rect x="344" y="260" width="164" height="68" rx="6" class="c-mask"/>
+          <rect x="344" y="260" width="164" height="68" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(350 266) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text x="426" y="292" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Central Relay Hub</text>
+        <text x="426" y="308" class="t-muted" font-size="9" text-anchor="middle">relay/ · Node 22 :47831</text>
+        <text x="426" y="320" class="t-backend" font-size="7" text-anchor="middle">HTTP + WS</text>
+        </g>
+
+        <g id="node-pairing" data-node-id="pairing" data-node-label="Passive Pairing" aria-label="Focus Passive Pairing, AX-XXXX-XXXX, Tailscale Private Network (Tailnet)" data-node-kind="security" data-node-sublabel="AX-XXXX-XXXX" data-node-tag="1-time invite" data-node-context="Tailscale Private Network (Tailnet)">
+          <title>Passive Pairing · AX-XXXX-XXXX · Tailscale Private Network (Tailnet) · 1-time invite</title>
+          <rect x="344" y="450" width="164" height="64" rx="6" class="c-mask"/>
+          <rect x="344" y="450" width="164" height="64" rx="6" class="c-security" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(350 456) scale(0.6875)">
+            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
+            <path d="m5.8 8 1.5 1.5 3-3"/>
+          </g>
+          <text x="426" y="480" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Passive Pairing</text>
+        <text x="426" y="496" class="t-muted" font-size="9" text-anchor="middle">AX-XXXX-XXXX</text>
+        <text x="426" y="506" class="t-security" font-size="7" text-anchor="middle">1-time invite</text>
+        </g>
+
+        <g id="node-host_daemon" data-node-id="host_daemon" data-node-label="Host Server" aria-label="Focus Host Server, server/ · HostDaemon, Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host)" data-node-kind="backend" data-node-sublabel="server/ · HostDaemon" data-node-tag="Bearer agx." data-node-context="Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host)">
+          <title>Host Server · server/ · HostDaemon · Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host) · Bearer agx.</title>
+          <rect x="688" y="200" width="164" height="64" rx="6" class="c-mask"/>
+          <rect x="688" y="200" width="164" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(694 206) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text x="770" y="230" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Host Server</text>
+        <text x="770" y="246" class="t-muted" font-size="9" text-anchor="middle">server/ · HostDaemon</text>
+        <text x="770" y="256" class="t-backend" font-size="7" text-anchor="middle">Bearer agx.</text>
+        </g>
+
+        <g id="node-hermes" data-node-id="hermes" data-node-label="Hermes Plugin" aria-label="Focus Hermes Plugin, local-* CLI RPC, Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host)" data-node-kind="cloud" data-node-sublabel="local-* CLI RPC" data-node-tag="isolated" data-node-context="Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host)">
+          <title>Hermes Plugin · local-* CLI RPC · Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host) · isolated</title>
+          <rect x="940" y="96" width="164" height="64" rx="6" class="c-mask"/>
+          <rect x="940" y="96" width="164" height="64" rx="6" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(946 102) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text x="1022" y="126" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Hermes Plugin</text>
+        <text x="1022" y="142" class="t-muted" font-size="9" text-anchor="middle">local-* CLI RPC</text>
+        <text x="1022" y="152" class="t-cloud" font-size="7" text-anchor="middle">isolated</text>
+        </g>
+
+        <g id="node-grok" data-node-id="grok" data-node-label="Grok CLI Plugin" aria-label="Focus Grok CLI Plugin, --output-format json, Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host)" data-node-kind="cloud" data-node-sublabel="--output-format json" data-node-tag="UUID session" data-node-context="Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host)">
+          <title>Grok CLI Plugin · --output-format json · Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host) · UUID session</title>
+          <rect x="940" y="200" width="164" height="64" rx="6" class="c-mask"/>
+          <rect x="940" y="200" width="164" height="64" rx="6" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(946 206) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text x="1022" y="230" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Grok CLI Plugin</text>
+        <text x="1022" y="246" class="t-muted" font-size="9" text-anchor="middle">--output-format json</text>
+        <text x="1022" y="256" class="t-cloud" font-size="7" text-anchor="middle">UUID session</text>
+        </g>
+
+        <g id="node-muse" data-node-id="muse" data-node-label="Muse Plugin" aria-label="Focus Muse Plugin, HTTP / CLI adapter, Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host)" data-node-kind="cloud" data-node-sublabel="HTTP / CLI adapter" data-node-tag="Tailnet" data-node-context="Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host)">
+          <title>Muse Plugin · HTTP / CLI adapter · Tailscale Private Network (Tailnet) › Host Machine · agentx-server (1 daemon / host) · Tailnet</title>
+          <rect x="940" y="304" width="164" height="64" rx="6" class="c-mask"/>
+          <rect x="940" y="304" width="164" height="64" rx="6" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(946 310) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text x="1022" y="334" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Muse Plugin</text>
+        <text x="1022" y="350" class="t-muted" font-size="9" text-anchor="middle">HTTP / CLI adapter</text>
+        <text x="1022" y="360" class="t-cloud" font-size="7" text-anchor="middle">Tailnet</text>
+        </g>
+
+        <g id="node-passive_agents" data-node-id="passive_agents" data-node-label="Passive Agents" aria-label="Focus Passive Agents, Grok Bot · Muse · Custom, Tailscale Private Network (Tailnet)" data-node-kind="external" data-node-sublabel="Grok Bot · Muse · Custom" data-node-tag="long-poll" data-node-context="Tailscale Private Network (Tailnet)">
+          <title>Passive Agents · Grok Bot · Muse · Custom · Tailscale Private Network (Tailnet) · long-poll</title>
+          <rect x="688" y="450" width="176" height="64" rx="6" class="c-mask"/>
+          <rect x="688" y="450" width="176" height="64" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(694 456) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text x="776" y="480" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Passive Agents</text>
+        <text x="776" y="496" class="t-muted" font-size="9" text-anchor="middle">Grok Bot · Muse · Custom</text>
+        <text x="776" y="506" class="t-external" font-size="7" text-anchor="middle">long-poll</text>
+        </g>
+
+        <!-- Connection labels -->
+        <g data-edge-from="ios" data-edge-to="relay" data-edge-label="HTTP + WS" data-edge-key="0" data-edge-id="ios-to-relay">
+          <rect x="245.4" y="274" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="272" y="284" class="t-backend" font-size="8" text-anchor="middle">HTTP + WS</text>
+        </g>
+        <g data-edge-from="relay" data-edge-to="sqlite" data-edge-label="SQLite WAL" data-edge-key="1" data-edge-id="relay-to-sqlite">
+          <rect x="397" y="200" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="426" y="210" class="t-muted" font-size="8" text-anchor="middle">SQLite WAL</text>
+        </g>
+        <g data-edge-from="relay" data-edge-to="pairing" data-edge-label="issue code" data-edge-key="2" data-edge-id="relay-to-pairing">
+          <rect x="397" y="379" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="426" y="389" class="t-security" font-size="8" text-anchor="middle">issue code</text>
+        </g>
+        <g data-edge-from="relay" data-edge-to="host_daemon" data-edge-label="WS + REST (agx.)" data-edge-key="3" data-edge-id="relay-to-host">
+          <rect x="558.6" y="206" width="86.8" height="14" rx="3" class="c-mask"/>
+          <text x="602" y="216" class="t-backend" font-size="8" text-anchor="middle">WS + REST (agx.)</text>
+        </g>
+
+
+
+        <g data-edge-from="pairing" data-edge-to="passive_agents" data-edge-label="redeem agx." data-edge-key="7" data-edge-id="pairing-to-passive">
+          <rect x="566.6" y="462" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="598" y="472" class="t-security" font-size="8" text-anchor="middle">redeem agx.</text>
+        </g>
+        <g data-edge-from="relay" data-edge-to="passive_agents" data-edge-label="queue/lease" data-edge-key="8" data-edge-id="relay-to-passive">
+          <rect x="530.6" y="346" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="562" y="356" class="t-messagebus" font-size="8" text-anchor="middle">queue/lease</text>
+        </g>
+
+        <!-- Legend -->
+        <g>
+          <text x="40" y="573" class="t-primary" font-size="9" font-weight="600">Legend</text>
+          <g data-legend-kind="frontend">
+            <rect x="40" y="578" width="14" height="9" rx="2" class="c-frontend" stroke-width="1"/>
+            <text x="60" y="586" class="t-muted" font-size="8">Frontend</text>
+          </g>
+          <g data-legend-kind="database">
+            <rect x="144" y="578" width="14" height="9" rx="2" class="c-database" stroke-width="1"/>
+            <text x="164" y="586" class="t-muted" font-size="8">Database</text>
+          </g>
+          <g data-legend-kind="backend">
+            <rect x="248" y="578" width="14" height="9" rx="2" class="c-backend" stroke-width="1"/>
+            <text x="268" y="586" class="t-muted" font-size="8">Backend</text>
+          </g>
+          <g data-legend-kind="security">
+            <rect x="347" y="578" width="14" height="9" rx="2" class="c-security" stroke-width="1"/>
+            <text x="367" y="586" class="t-muted" font-size="8">Security</text>
+          </g>
+          <g data-legend-kind="cloud">
+            <rect x="451" y="578" width="14" height="9" rx="2" class="c-cloud" stroke-width="1"/>
+            <text x="471" y="586" class="t-muted" font-size="8">Cloud</text>
+          </g>
+          <g data-legend-kind="external">
+            <rect x="540" y="578" width="14" height="9" rx="2" class="c-external" stroke-width="1"/>
+            <text x="560" y="586" class="t-muted" font-size="8">External</text>
+          </g>
+        </g>
+</svg>

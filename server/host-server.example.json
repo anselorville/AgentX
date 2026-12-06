@@ -1,0 +1,23 @@
+{
+  "hostLabel": "host.example.xxx",
+  "relayUrl": "http://relay.example.xxx:47831",
+  "stateDir": "./state",
+  "pollIntervalMs": 8000,
+  "heartbeatIntervalMs": 15000,
+  "agents": [
+    {
+      "handle": "hermes-host-a-alpha",
+      "plugin": "hermes",
+      "enabled": false,
+      "tokenFile": "./credentials/hermes-host-a-alpha.token",
+      "config": { "hermesBin": "/path/to/hermes", "profile": "alpha" }
+    },
+    {
+      "handle": "grok-host-bot",
+      "plugin": "grok",
+      "enabled": false,
+      "tokenFile": "./credentials/grok-host-bot.token",
+      "config": { "grokBin": "/path/to/grok" }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+// Local device & TestFlight overrides — copy to ios/AgentX/Config/Local.xcconfig (gitignored).
+// Never commit real Team IDs, personal bundle identifiers, or private relay addresses.
+// Note: AX_INFOPLIST_FILE is relative to $(SRCROOT) (ios/).
+
+DEVELOPMENT_TEAM = YOUR_APPLE_TEAM_ID
+AX_APP_BUNDLE_ID = com.yourorg.AgentX
+AX_INFOPLIST_FILE = AgentX/Info.local.plist

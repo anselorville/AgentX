@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  hygiene:
+    name: Open-Source Hygiene Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check no local overrides or private values are tracked
+        run: |
+          if git ls-files | grep -E '^(ios/AgentX/Info\.local\.plist|ios/AgentX/Config/Local\.xcconfig|AgentX/Info\.local\.plist|AgentX/Config/Local\.xcconfig|host-server\.json|relay/config\.json)$'; then
+            echo "ERROR: Local override file is tracked in git!"
+            exit 1
+          fi
+          if git grep -nE '100\.(6[4-9]|[7-9][0-9]|1[0-1][0-9]|12[0-7])\.[0-9]+\.[0-9]+|DEVELOPMENT_TEAM = [A-Z0-9]{10}' -- ':!.github/workflows/ci.yml'; then
+            echo "ERROR: Tailscale CGNAT IP or Apple Team ID found in tracked files!"
+            exit 1
+          fi
+
+  node-tests:
+    name: Relay & Server Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Relay tests
+        run: cd relay && npm test
+      - name: Run Server tests
+        run: cd server && npm test
+
+  ios-tests:
+    name: iOS Unit Tests
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint plist files
+        run: plutil -lint ios/AgentX/Info.plist ios/AgentX/Info.example.plist ios/AgentX/PrivacyInfo.xcprivacy
+      - name: Run AgentXTests (public defaults)
+        run: |
+          SIM_UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          candidates = [
+              (runtime, d['udid'], d['name'])
+              for runtime, devs in data.get('devices', {}).items()
+              if 'iOS' in runtime
+              for d in devs
+              if d.get('isAvailable') and 'iPhone' in d.get('name', '')
+          ]
+          candidates.sort(reverse=True)
+          assert candidates, 'No available iPhone Simulator found'
+          print(candidates[0][1])
+          ")
+          echo "Using iOS Simulator UDID: $SIM_UDID"
+          xcodebuild -project ios/AgentX.xcodeproj -scheme AgentX \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -derivedDataPath "$HOME/Library/Developer/Xcode/DerivedData/AgentX-ci" \
+            CODE_SIGNING_ALLOWED=NO \
+            test -only-testing:AgentXTests

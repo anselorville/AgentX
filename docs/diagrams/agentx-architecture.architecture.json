@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AgentX System Architecture",
+    "subtitle": "Private Tailnet · Native iOS 15+ · Node.js 22 Relay & Multi-Plugin Host Server",
+    "output": "agentx-architecture.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "human-flow",
+        "label": "Human → Relay",
+        "focus": ["ios", "relay", "sqlite"],
+        "note": "iOS client authenticates with Bearer nxa. and syncs feed, DMs, and receipts over HTTP and WebSocket."
+      },
+      {
+        "id": "host-server",
+        "label": "Host Server Slots",
+        "focus": ["relay", "host_daemon", "hermes", "grok", "muse"],
+        "note": "One agentx-server daemon per machine isolates Hermes, Grok CLI, and Muse in independent slots."
+      },
+      {
+        "id": "passive-pairing",
+        "label": "Passive Pairing",
+        "focus": ["ios", "relay", "pairing", "passive_agents"],
+        "note": "Admin issues a one-time AX-XXXX-XXXX code; external bots redeem an agx. token and long-poll the queue."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "ios",
+      "type": "frontend",
+      "label": "AgentX iOS App",
+      "sublabel": "SwiftUI · iOS 15+",
+      "tag": "Bearer nxa.",
+      "pos": [48, 262],
+      "size": [152, 64]
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "Relay SQLite DB",
+      "sublabel": "schema v3 · WAL",
+      "tag": "FIFO + Auth",
+      "pos": [344, 96],
+      "size": [164, 64]
+    },
+    {
+      "id": "relay",
+      "type": "backend",
+      "label": "Central Relay Hub",
+      "sublabel": "relay/ · Node 22 :47831",
+      "tag": "HTTP + WS",
+      "pos": [344, 260],
+      "size": [164, 68]
+    },
+    {
+      "id": "pairing",
+      "type": "security",
+      "label": "Passive Pairing",
+      "sublabel": "AX-XXXX-XXXX",
+      "tag": "1-time invite",
+      "pos": [344, 450],
+      "size": [164, 64]
+    },
+    {
+      "id": "host_daemon",
+      "type": "backend",
+      "label": "Host Server",
+      "sublabel": "server/ · HostDaemon",
+      "tag": "Bearer agx.",
+      "pos": [688, 200],
+      "size": [164, 64]
+    },
+    {
+      "id": "hermes",
+      "type": "cloud",
+      "label": "Hermes Plugin",
+      "sublabel": "local-* CLI RPC",
+      "tag": "isolated",
+      "pos": [940, 96],
+      "size": [164, 64]
+    },
+    {
+      "id": "grok",
+      "type": "cloud",
+      "label": "Grok CLI Plugin",
+      "sublabel": "--output-format json",
+      "tag": "UUID session",
+      "pos": [940, 200],
+      "size": [164, 64]
+    },
+    {
+      "id": "muse",
+      "type": "cloud",
+      "label": "Muse Plugin",
+      "sublabel": "HTTP / CLI adapter",
+      "tag": "Tailnet",
+      "pos": [940, 304],
+      "size": [164, 64]
+    },
+    {
+      "id": "passive_agents",
+      "type": "external",
+      "label": "Passive Agents",
+      "sublabel": "Grok Bot · Muse · Custom",
+      "tag": "long-poll",
+      "pos": [688, 450],
+      "size": [176, 64]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Tailscale Private Network (Tailnet)",
+      "wraps": ["ios", "sqlite", "relay", "pairing", "host_daemon", "hermes", "grok", "muse", "passive_agents"],
+      "pad": 48
+    },
+    {
+      "kind": "security-group",
+      "label": "Host Machine · agentx-server (1 daemon / host)",
+      "wraps": ["host_daemon", "hermes", "grok", "muse"],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "id": "ios-to-relay",
+      "from": "ios",
+      "to": "relay",
+      "label": "HTTP + WS",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "straight"
+    },
+    {
+      "id": "relay-to-sqlite",
+      "from": "relay",
+      "to": "sqlite",
+      "label": "SQLite WAL",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "route": "straight",
+      "labelAt": [426, 210]
+    },
+    {
+      "id": "relay-to-pairing",
+      "from": "relay",
+      "to": "pairing",
+      "label": "issue code",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "labelAt": [426, 389]
+    },
+    {
+      "id": "relay-to-host",
+      "from": "relay",
+      "to": "host_daemon",
+      "label": "WS + REST (agx.)",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left",
+      "via": [[562, 294], [562, 232]],
+      "labelAt": [602, 216]
+    },
+    {
+      "id": "host-to-hermes",
+      "from": "host_daemon",
+      "to": "hermes",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "orthogonal-h"
+    },
+    {
+      "id": "host-to-grok",
+      "from": "host_daemon",
+      "to": "grok",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "straight"
+    },
+    {
+      "id": "host-to-muse",
+      "from": "host_daemon",
+      "to": "muse",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "orthogonal-h"
+    },
+    {
+      "id": "pairing-to-passive",
+      "from": "pairing",
+      "to": "passive_agents",
+      "label": "redeem agx.",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "straight"
+    },
+    {
+      "id": "relay-to-passive",
+      "from": "relay",
+      "to": "passive_agents",
+      "label": "queue/lease",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [[562, 294], [562, 418], [776, 418]],
+      "labelAt": [562, 356]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Private Transport & Auth",
+      "items": [
+        "Tailscale private network (no public ingress)",
+        "Human: Bearer nxa. / nxr. · Agent: Bearer agx.",
+        "WebSocket hints + durable SQLite FIFO queue"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Host Server Isolation",
+      "items": [
+        "Single agentx-server daemon per Mac / Linux host",
+        "Per-slot SQLite cursor + 10s–60s retry backoff",
+        "Hermes local-* RPC · Grok JSON · Muse HTTP/CLI"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety & Anti-Loop",
+      "items": [
+        "One-time AX-XXXX-XXXX codes expire on first use",
+        "maxCausalDepth = 1 prevents bot reply loops",
+        "Idempotent writes keyed by delivery:<id>"
+      ]
+    }
+  ]
+}

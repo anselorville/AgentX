@@ -1,0 +1,59 @@
+# Xcode / build artifacts
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# OS
+.DS_Store
+
+# Secrets and credentials — never commit
+.env
+.env.*
+*.token
+credentials/
+**/credentials/
+**/owner.txt
+**/owner*.txt
+**/owner.example.txt
+
+# Certificate private keys and provisioning material
+*.p12
+*.mobileprovision
+*.pem
+*.p8
+*.key
+
+# Runtime state, real configs, databases and logs — never commit
+host-server.json
+/relay/config.json
+/relay/data/
+/server/state/
+state/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.log
+node_modules/
+AgentX-evidence/
+_incoming/
+docs/screenshots/*.png
+.env.local
+*.xcuserdatad
+
+# Local install overrides — keep base/example in git
+ios/AgentX/Info.local.plist
+**/Info.local.plist
+!ios/AgentX/Info.plist
+!ios/AgentX/Info.example.plist
+# Local iPhone / simulator install overrides — keep on disk, never commit
+ios/AgentX/Core/Config/APIConfig.local.swift
+**/APIConfig.local.swift
+*.local.xcconfig
+Config/Local.xcconfig
+ios/AgentX/Config/Local.xcconfig
+**/Local.xcconfig
